@@ -1,0 +1,411 @@
+{
+  "eda": {
+    "n_registros": 500,
+    "estadisticas_descriptivas": {
+      "edad": {
+        "count": 500.0,
+        "mean": 35.552,
+        "std": 8.098,
+        "min": 22.0,
+        "10%": 24.0,
+        "25%": 30.0,
+        "50%": 36.0,
+        "75%": 41.0,
+        "90%": 46.0,
+        "max": 60.0
+      },
+      "años_en_empresa": {
+        "count": 500.0,
+        "mean": 4.834,
+        "std": 4.005,
+        "min": 0.0,
+        "10%": 0.0,
+        "25%": 2.0,
+        "50%": 4.0,
+        "75%": 7.0,
+        "90%": 11.0,
+        "max": 19.0
+      },
+      "salario_mensual": {
+        "count": 500.0,
+        "mean": 1985.155,
+        "std": 910.505,
+        "min": 600.0,
+        "10%": 906.171,
+        "25%": 1196.56,
+        "50%": 1806.395,
+        "75%": 2626.98,
+        "90%": 3180.862,
+        "max": 4464.02
+      },
+      "horas_extra_semana": {
+        "count": 500.0,
+        "mean": 8.274,
+        "std": 4.573,
+        "min": 0.0,
+        "10%": 2.0,
+        "25%": 5.0,
+        "50%": 8.0,
+        "75%": 11.0,
+        "90%": 14.0,
+        "max": 20.0
+      },
+      "satisfaccion_laboral": {
+        "count": 500.0,
+        "mean": 3.3,
+        "std": 1.035,
+        "min": 1.0,
+        "10%": 2.0,
+        "25%": 3.0,
+        "50%": 3.0,
+        "75%": 4.0,
+        "90%": 5.0,
+        "max": 5.0
+      },
+      "num_proyectos_año": {
+        "count": 500.0,
+        "mean": 4.982,
+        "std": 2.13,
+        "min": 1.0,
+        "10%": 2.0,
+        "25%": 3.0,
+        "50%": 5.0,
+        "75%": 6.25,
+        "90%": 8.0,
+        "max": 10.0
+      },
+      "distancia_casa_trabajo_km": {
+        "count": 500.0,
+        "mean": 23.756,
+        "std": 16.016,
+        "min": 1.0,
+        "10%": 6.9,
+        "25%": 11.0,
+        "50%": 20.0,
+        "75%": 32.0,
+        "90%": 46.1,
+        "max": 80.0
+      },
+      "ultima_evaluacion_desempeño": {
+        "count": 500.0,
+        "mean": 0.717,
+        "std": 0.144,
+        "min": 0.23,
+        "10%": 0.519,
+        "25%": 0.62,
+        "50%": 0.74,
+        "75%": 0.83,
+        "90%": 0.89,
+        "max": 0.99
+      },
+      "capacitaciones_recibidas": {
+        "count": 500.0,
+        "mean": 2.1,
+        "std": 1.238,
+        "min": 0.0,
+        "10%": 1.0,
+        "25%": 1.0,
+        "50%": 2.0,
+        "75%": 3.0,
+        "90%": 4.0,
+        "max": 5.0
+      },
+      "tiene_ascenso_ultimos_2_años": {
+        "count": 500.0,
+        "mean": 0.148,
+        "std": 0.355,
+        "min": 0.0,
+        "10%": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 0.0,
+        "90%": 1.0,
+        "max": 1.0
+      },
+      "renuncia": {
+        "count": 500.0,
+        "mean": 0.292,
+        "std": 0.455,
+        "min": 0.0,
+        "10%": 0.0,
+        "25%": 0.0,
+        "50%": 0.0,
+        "75%": 1.0,
+        "90%": 1.0,
+        "max": 1.0
+      }
+    },
+    "correlaciones_con_renuncia": {
+      "satisfaccion_laboral": -0.4754,
+      "salario_mensual": -0.2441,
+      "tiene_ascenso_ultimos_2_años": -0.1686,
+      "años_en_empresa": -0.1603,
+      "edad": -0.1352,
+      "capacitaciones_recibidas": -0.091,
+      "ultima_evaluacion_desempeño": 0.0226,
+      "distancia_casa_trabajo_km": 0.106,
+      "num_proyectos_año": 0.1956,
+      "horas_extra_semana": 0.3024
+    },
+    "top3_correlaciones": [
+      {
+        "variable": "satisfaccion_laboral",
+        "correlacion": -0.4754
+      },
+      {
+        "variable": "horas_extra_semana",
+        "correlacion": 0.3024
+      },
+      {
+        "variable": "salario_mensual",
+        "correlacion": -0.2441
+      }
+    ],
+    "distribucion_renuncia": {
+      "clase_0_conteo": 354,
+      "clase_0_pct": 70.8,
+      "clase_1_conteo": 146,
+      "clase_1_pct": 29.2
+    },
+    "stats_por_clase": {
+      "salario_mensual": {
+        "0": {
+          "media": 2127.76,
+          "mediana": 1976.72,
+          "q25": 1382.76,
+          "q75": 2780.58
+        },
+        "1": {
+          "media": 1639.38,
+          "mediana": 1492.51,
+          "q25": 1002.81,
+          "q75": 2063.87
+        }
+      },
+      "satisfaccion_laboral": {
+        "0": {
+          "media": 3.62,
+          "mediana": 4.0,
+          "q25": 3.0,
+          "q75": 4.0
+        },
+        "1": {
+          "media": 2.53,
+          "mediana": 3.0,
+          "q25": 2.0,
+          "q75": 3.0
+        }
+      },
+      "horas_extra_semana": {
+        "0": {
+          "media": 7.39,
+          "mediana": 7.0,
+          "q25": 4.0,
+          "q75": 10.0
+        },
+        "1": {
+          "media": 10.42,
+          "mediana": 11.0,
+          "q25": 7.0,
+          "q75": 14.0
+        }
+      }
+    }
+  },
+  "modelado": {
+    "split": {
+      "train_size": 400,
+      "test_size": 100,
+      "train_renuncia_pct": 29.25,
+      "test_renuncia_pct": 29.0,
+      "dummy_mayoritario_accuracy_test": 0.71
+    },
+    "modelos_base_test": {
+      "Regresión Logística": {
+        "accuracy": 0.75,
+        "precision": 0.55,
+        "recall": 0.7586,
+        "f1_score": 0.6377,
+        "auc_roc": 0.8645,
+        "matriz_confusion": {
+          "tn": 53,
+          "fp": 18,
+          "fn": 7,
+          "tp": 22
+        }
+      },
+      "Random Forest": {
+        "accuracy": 0.78,
+        "precision": 0.6129,
+        "recall": 0.6552,
+        "f1_score": 0.6333,
+        "auc_roc": 0.815,
+        "matriz_confusion": {
+          "tn": 59,
+          "fp": 12,
+          "fn": 10,
+          "tp": 19
+        }
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.77,
+        "precision": 0.625,
+        "recall": 0.5172,
+        "f1_score": 0.566,
+        "auc_roc": 0.8271,
+        "matriz_confusion": {
+          "tn": 62,
+          "fp": 9,
+          "fn": 14,
+          "tp": 15
+        }
+      }
+    },
+    "feature_importance": {
+      "Random Forest": {
+        "satisfaccion_laboral": 0.2062,
+        "salario_mensual": 0.1689,
+        "horas_extra_semana": 0.1265,
+        "ultima_evaluacion_desempeño": 0.0999,
+        "distancia_casa_trabajo_km": 0.0994,
+        "edad": 0.0857,
+        "num_proyectos_año": 0.0766,
+        "años_en_empresa": 0.0731,
+        "capacitaciones_recibidas": 0.0387,
+        "tiene_ascenso_ultimos_2_años": 0.025
+      },
+      "Gradient Boosting": {
+        "satisfaccion_laboral": 0.2869,
+        "salario_mensual": 0.2646,
+        "horas_extra_semana": 0.1416,
+        "distancia_casa_trabajo_km": 0.1237,
+        "ultima_evaluacion_desempeño": 0.0746,
+        "num_proyectos_año": 0.0467,
+        "edad": 0.0227,
+        "tiene_ascenso_ultimos_2_años": 0.0175,
+        "capacitaciones_recibidas": 0.0122,
+        "años_en_empresa": 0.0094
+      }
+    },
+    "cv_5fold_f1_modelos_base": {
+      "Regresión Logística": {
+        "folds": [
+          0.5517,
+          0.6909,
+          0.6786,
+          0.7,
+          0.6122
+        ],
+        "media": 0.6467,
+        "std": 0.0566
+      },
+      "Random Forest": {
+        "folds": [
+          0.5,
+          0.6957,
+          0.72,
+          0.6792,
+          0.5778
+        ],
+        "media": 0.6345,
+        "std": 0.0829
+      },
+      "Gradient Boosting": {
+        "folds": [
+          0.4889,
+          0.5909,
+          0.7111,
+          0.72,
+          0.4615
+        ],
+        "media": 0.5945,
+        "std": 0.1079
+      }
+    },
+    "mejor_modelo_seleccionado": "Regresión Logística",
+    "grid_search": {
+      "param_grid": {
+        "C": [
+          0.01,
+          0.05,
+          0.1,
+          0.5,
+          1.0,
+          5.0,
+          10.0
+        ],
+        "solver": [
+          "lbfgs",
+          "liblinear"
+        ],
+        "class_weight": [
+          "balanced",
+          null,
+          "{0: 1, 1: 2.0}",
+          "{0: 1, 1: 2.5}"
+        ]
+      },
+      "n_combinaciones": 56,
+      "mejores_parametros": {
+        "C": 0.1,
+        "class_weight": "{0: 1, 1: 2.0}",
+        "solver": "liblinear"
+      },
+      "mejor_f1_cv": 0.656,
+      "cv_5fold_f1_optimizado": {
+        "folds": [
+          0.5455,
+          0.7308,
+          0.6786,
+          0.7,
+          0.625
+        ],
+        "media": 0.656,
+        "std": 0.0651
+      },
+      "impacto_por_hiperparametro": {
+        "C": {
+          "f1_promedio_por_valor": {
+            "0.01": 0.5887,
+            "0.05": 0.6173,
+            "0.1": 0.629,
+            "0.5": 0.6249,
+            "1.0": 0.6313,
+            "10.0": 0.634,
+            "5.0": 0.6337
+          },
+          "rango_impacto_f1": 0.0453
+        },
+        "solver": {
+          "f1_promedio_por_valor": {
+            "lbfgs": 0.6163,
+            "liblinear": 0.6291
+          },
+          "rango_impacto_f1": 0.0127
+        },
+        "class_weight": {
+          "f1_promedio_por_valor": {
+            "None": 0.571,
+            "balanced": 0.641,
+            "{0: 1, 1: 2.0}": 0.6418,
+            "{0: 1, 1: 2.5}": 0.637
+          },
+          "rango_impacto_f1": 0.0708
+        }
+      }
+    },
+    "modelo_optimizado_test": {
+      "accuracy": 0.78,
+      "precision": 0.5946,
+      "recall": 0.7586,
+      "f1_score": 0.6667,
+      "auc_roc": 0.8679,
+      "matriz_confusion": {
+        "tn": 56,
+        "fp": 15,
+        "fn": 7,
+        "tp": 22
+      }
+    }
+  }
+}
