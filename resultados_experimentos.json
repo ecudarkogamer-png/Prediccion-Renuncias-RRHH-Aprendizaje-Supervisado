@@ -226,7 +226,7 @@
         "precision": 0.55,
         "recall": 0.7586,
         "f1_score": 0.6377,
-        "auc_roc": 0.8645,
+        "auc_roc": 0.8679,
         "matriz_confusion": {
           "tn": 53,
           "fp": 18,
@@ -249,15 +249,15 @@
       },
       "Gradient Boosting": {
         "accuracy": 0.77,
-        "precision": 0.625,
-        "recall": 0.5172,
-        "f1_score": 0.566,
-        "auc_roc": 0.8271,
+        "precision": 0.5882,
+        "recall": 0.6897,
+        "f1_score": 0.6349,
+        "auc_roc": 0.8179,
         "matriz_confusion": {
-          "tn": 62,
-          "fp": 9,
-          "fn": 14,
-          "tp": 15
+          "tn": 57,
+          "fp": 14,
+          "fn": 9,
+          "tp": 20
         }
       }
     },
@@ -275,29 +275,29 @@
         "tiene_ascenso_ultimos_2_años": 0.025
       },
       "Gradient Boosting": {
-        "satisfaccion_laboral": 0.2869,
-        "salario_mensual": 0.2646,
-        "horas_extra_semana": 0.1416,
-        "distancia_casa_trabajo_km": 0.1237,
-        "ultima_evaluacion_desempeño": 0.0746,
-        "num_proyectos_año": 0.0467,
-        "edad": 0.0227,
-        "tiene_ascenso_ultimos_2_años": 0.0175,
-        "capacitaciones_recibidas": 0.0122,
-        "años_en_empresa": 0.0094
+        "satisfaccion_laboral": 0.3311,
+        "salario_mensual": 0.2282,
+        "distancia_casa_trabajo_km": 0.1139,
+        "horas_extra_semana": 0.1088,
+        "num_proyectos_año": 0.0661,
+        "ultima_evaluacion_desempeño": 0.0568,
+        "años_en_empresa": 0.0412,
+        "edad": 0.0273,
+        "tiene_ascenso_ultimos_2_años": 0.0185,
+        "capacitaciones_recibidas": 0.008
       }
     },
     "cv_5fold_f1_modelos_base": {
       "Regresión Logística": {
         "folds": [
           0.5517,
-          0.6909,
+          0.7273,
           0.6786,
-          0.7,
+          0.6885,
           0.6122
         ],
-        "media": 0.6467,
-        "std": 0.0566
+        "media": 0.6517,
+        "std": 0.0622
       },
       "Random Forest": {
         "folds": [
@@ -312,14 +312,14 @@
       },
       "Gradient Boosting": {
         "folds": [
-          0.4889,
-          0.5909,
-          0.7111,
-          0.72,
-          0.4615
+          0.44,
+          0.6809,
+          0.7273,
+          0.717,
+          0.64
         ],
-        "media": 0.5945,
-        "std": 0.1079
+        "media": 0.641,
+        "std": 0.1051
       }
     },
     "mejor_modelo_seleccionado": "Regresión Logística",
@@ -347,64 +347,64 @@
       },
       "n_combinaciones": 56,
       "mejores_parametros": {
-        "C": 0.1,
+        "C": 0.01,
         "class_weight": "{0: 1, 1: 2.0}",
         "solver": "liblinear"
       },
-      "mejor_f1_cv": 0.656,
+      "mejor_f1_cv": 0.6535,
       "cv_5fold_f1_optimizado": {
         "folds": [
-          0.5455,
-          0.7308,
-          0.6786,
-          0.7,
-          0.625
+          0.5263,
+          0.7143,
+          0.7018,
+          0.7097,
+          0.6154
         ],
-        "media": 0.656,
-        "std": 0.0651
+        "media": 0.6535,
+        "std": 0.0732
       },
       "impacto_por_hiperparametro": {
         "C": {
           "f1_promedio_por_valor": {
-            "0.01": 0.5887,
-            "0.05": 0.6173,
-            "0.1": 0.629,
-            "0.5": 0.6249,
-            "1.0": 0.6313,
+            "0.01": 0.5965,
+            "0.05": 0.6171,
+            "0.1": 0.6291,
+            "0.5": 0.63,
+            "1.0": 0.6319,
             "10.0": 0.634,
-            "5.0": 0.6337
+            "5.0": 0.6339
           },
-          "rango_impacto_f1": 0.0453
+          "rango_impacto_f1": 0.0374
         },
         "solver": {
           "f1_promedio_por_valor": {
-            "lbfgs": 0.6163,
-            "liblinear": 0.6291
+            "lbfgs": 0.6174,
+            "liblinear": 0.6319
           },
-          "rango_impacto_f1": 0.0127
+          "rango_impacto_f1": 0.0145
         },
         "class_weight": {
           "f1_promedio_por_valor": {
-            "None": 0.571,
-            "balanced": 0.641,
-            "{0: 1, 1: 2.0}": 0.6418,
-            "{0: 1, 1: 2.5}": 0.637
+            "None": 0.5681,
+            "balanced": 0.6466,
+            "{0: 1, 1: 2.0}": 0.6423,
+            "{0: 1, 1: 2.5}": 0.6415
           },
-          "rango_impacto_f1": 0.0708
+          "rango_impacto_f1": 0.0785
         }
       }
     },
     "modelo_optimizado_test": {
-      "accuracy": 0.78,
-      "precision": 0.5946,
-      "recall": 0.7586,
-      "f1_score": 0.6667,
-      "auc_roc": 0.8679,
+      "accuracy": 0.79,
+      "precision": 0.6053,
+      "recall": 0.7931,
+      "f1_score": 0.6866,
+      "auc_roc": 0.8737,
       "matriz_confusion": {
         "tn": 56,
         "fp": 15,
-        "fn": 7,
-        "tp": 22
+        "fn": 6,
+        "tp": 23
       }
     }
   }

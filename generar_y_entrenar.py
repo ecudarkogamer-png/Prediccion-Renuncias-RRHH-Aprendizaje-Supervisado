@@ -25,6 +25,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
+from sklearn.base import clone
+from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -39,6 +41,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.utils.class_weight import compute_sample_weight
 
 # ---------------------------------------------------------------------------
 # Configuración global y rutas de salida
@@ -64,6 +67,8 @@ FEATURES = [
     "capacitaciones_recibidas",
     "tiene_ascenso_ultimos_2_años",
 ]
+FEATURES_BINARIAS = ["tiene_ascenso_ultimos_2_años"]
+FEATURES_NUMERICAS = [c for c in FEATURES if c not in FEATURES_BINARIAS]
 TARGET = "renuncia"
 
 # Estilo visual uniforme para todos los gráficos
@@ -353,11 +358,16 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
     )
 
     # Paso 6: Estandarización ajustada EXCLUSIVAMENTE sobre el conjunto de entrenamiento
-    scaler = StandardScaler()
-    X_train_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
+    # Se escalan solo las 9 variables numéricas continuas/ordinales; la binaria queda intacta (0/1).
+    preprocesador = ColumnTransformer(
+        transformers=[("scaler", StandardScaler(), FEATURES_NUMERICAS)],
+        remainder="passthrough",
+    )
+    X_train_scaled = preprocesador.fit_transform(X_train)
+    X_test_scaled = preprocesador.transform(X_test)
+    sample_weights_train = compute_sample_weight(class_weight="balanced", y=y_train)
 
-    # Definición de los 3 modelos obligatorios
+    # Definición de los 3 modelos obligatorios (todos con manejo equitativo del desbalance)
     modelos_base = {
         "Regresión Logística": LogisticRegression(
             max_iter=1000, class_weight="balanced", random_state=RANDOM_STATE
@@ -376,7 +386,10 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
     modelos_entrenados: Dict[str, Any] = {}
 
     for nombre, modelo in modelos_base.items():
-        modelo.fit(X_train_scaled, y_train)
+        if nombre == "Gradient Boosting":
+            modelo.fit(X_train_scaled, y_train, sample_weight=sample_weights_train)
+        else:
+            modelo.fit(X_train_scaled, y_train)
         y_pred = modelo.predict(X_test_scaled)
         y_proba = modelo.predict_proba(X_test_scaled)[:, 1]
         resultados_base[nombre] = calcular_metricas(y_test.to_numpy(), y_pred, y_proba)
@@ -453,7 +466,7 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
     # -----------------------------------------------------------------------
     # 4. Optimización con Cross-Validation (k=5) y GridSearchCV
     # -----------------------------------------------------------------------
-    # Evaluamos 5-fold CV (F1) en los 3 modelos para elegir con rigor el mejor candidato
+    # Evaluamos 5-fold CV (F1) en los 3 modelos sin fuga de datos y con balanceo equitativo por pliegue
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
     cv_f1_todos: Dict[str, Dict[str, Any]] = {}
     for nombre, modelo_inst in [
@@ -461,12 +474,28 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
         ("Random Forest", RandomForestClassifier(n_estimators=150, class_weight="balanced", random_state=RANDOM_STATE)),
         ("Gradient Boosting", GradientBoostingClassifier(random_state=RANDOM_STATE)),
     ]:
-        pipe = Pipeline([("scaler", StandardScaler()), ("modelo", modelo_inst)])
-        scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring="f1")
+        scores_folds = []
+        for tr_idx, val_idx in cv.split(X_train, y_train):
+            prep_fold = ColumnTransformer(
+                transformers=[("scaler", StandardScaler(), FEATURES_NUMERICAS)],
+                remainder="passthrough",
+            )
+            X_tr_f = prep_fold.fit_transform(X_train.iloc[tr_idx])
+            X_val_f = prep_fold.transform(X_train.iloc[val_idx])
+            y_tr_f = y_train.iloc[tr_idx]
+            y_val_f = y_train.iloc[val_idx]
+            m_fold = clone(modelo_inst)
+            if nombre == "Gradient Boosting":
+                sw_fold = compute_sample_weight(class_weight="balanced", y=y_tr_f)
+                m_fold.fit(X_tr_f, y_tr_f, sample_weight=sw_fold)
+            else:
+                m_fold.fit(X_tr_f, y_tr_f)
+            scores_folds.append(f1_score(y_val_f, m_fold.predict(X_val_f), zero_division=0))
+        scores_arr = np.array(scores_folds)
         cv_f1_todos[nombre] = {
-            "folds": [round(float(s), 4) for s in scores],
-            "media": round(float(scores.mean()), 4),
-            "std": round(float(scores.std()), 4),
+            "folds": [round(float(s), 4) for s in scores_arr],
+            "media": round(float(scores_arr.mean()), 4),
+            "std": round(float(scores_arr.std()), 4),
         }
 
     # Selección del mejor modelo por F1 en prueba (desempate por AUC-ROC y F1-CV)
@@ -475,9 +504,14 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
         key=lambda k: (resultados_base[k]["f1_score"], resultados_base[k]["auc_roc"], cv_f1_todos[k]["media"]),
     )
 
+    preproc_cv = ColumnTransformer(
+        transformers=[("scaler", StandardScaler(), FEATURES_NUMERICAS)],
+        remainder="passthrough",
+    )
+
     if mejor_nombre == "Random Forest":
         pipe_opt = Pipeline([
-            ("scaler", StandardScaler()),
+            ("preproc", preproc_cv),
             ("modelo", RandomForestClassifier(class_weight="balanced", random_state=RANDOM_STATE)),
         ])
         param_grid = {
@@ -488,7 +522,7 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
         }
     elif mejor_nombre == "Gradient Boosting":
         pipe_opt = Pipeline([
-            ("scaler", StandardScaler()),
+            ("preproc", preproc_cv),
             ("modelo", GradientBoostingClassifier(random_state=RANDOM_STATE)),
         ])
         param_grid = {
@@ -499,7 +533,7 @@ def entrenar_y_optimizar(df: pd.DataFrame) -> Dict[str, Any]:
         }
     else:
         pipe_opt = Pipeline([
-            ("scaler", StandardScaler()),
+            ("preproc", preproc_cv),
             ("modelo", LogisticRegression(max_iter=2000, random_state=RANDOM_STATE)),
         ])
         param_grid = {

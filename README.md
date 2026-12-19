@@ -8,16 +8,16 @@
 - **Fecha:** 18 de diciembre de 2026
 
 ## Descripción
-Sistema de clasificación supervisada para predecir si un empleado renunciará en los próximos 6 meses a partir de un dataset original y coherente de 500 registros (`dataset_renuncias_rrhh.csv`). Compara **Regresión Logística**, **Random Forest** y **Gradient Boosting**, aplica **Stratified 5-Fold Cross-Validation** y optimiza hiperparámetros mediante **GridSearchCV** evitando fuga de datos (*data leakage*) con `StandardScaler` ajustado únicamente sobre el conjunto de entrenamiento.
+Sistema de clasificación supervisada para predecir si un empleado renunciará en los próximos 6 meses a partir de un dataset original y coherente de 500 registros (`dataset_renuncias_rrhh.csv`). Compara **Regresión Logística**, **Random Forest** y **Gradient Boosting** bajo manejo equitativo del desbalance de clases (`class_weight="balanced"` en Regresión Logística y Random Forest; `sample_weight` balanceado con `compute_sample_weight` en Gradient Boosting), aplica **Stratified 5-Fold Cross-Validation** y optimiza hiperparámetros mediante **GridSearchCV** evitando fuga de datos (*data leakage*) mediante `ColumnTransformer` + `StandardScaler` ajustado únicamente sobre las 9 variables numéricas continuas/ordinales de entrenamiento (preservando intacta la variable binaria de ascenso).
 
 ## Resultados principales (conjunto de prueba 20 %, `n = 100`)
 
 | Modelo | Accuracy | Precisión | Recall | F1-Score | AUC-ROC |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Regresión Logística (base) | 0,7500 | 0,5500 | 0,7586 | 0,6377 | 0,8645 |
+| Regresión Logística (base) | 0,7500 | 0,5500 | 0,7586 | 0,6377 | 0,8679 |
 | Random Forest (150 árboles) | 0,7800 | 0,6129 | 0,6552 | 0,6333 | 0,8150 |
-| Gradient Boosting (`sklearn`) | 0,7700 | 0,6250 | 0,5172 | 0,5660 | 0,8271 |
-| **Regresión Logística (optimizada)** | **0,7800** | **0,5946** | **0,7586** | **0,6667** | **0,8679** |
+| Gradient Boosting (`sklearn`, balanceado) | 0,7700 | 0,5882 | 0,6897 | 0,6349 | 0,8179 |
+| **Regresión Logística (optimizada)** | **0,7900** | **0,6053** | **0,7931** | **0,6866** | **0,8737** |
 
 ## Estructura del repositorio
 - `Tarea_Supervisado_Renuncias_RRHH.ipynb`: Notebook principal autocontenido (compatible con GitHub, VS Code y Google Colab), ejecutado de inicio a fin con `0` errores y gráficos embebidos.
