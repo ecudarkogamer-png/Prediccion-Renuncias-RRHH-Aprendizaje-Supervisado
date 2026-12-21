@@ -2,6 +2,8 @@
 
 [![Abrir en Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ecudarkogamer-png/Prediccion-Renuncias-RRHH-Aprendizaje-Supervisado/blob/main/Tarea_Supervisado_Renuncias_RRHH.ipynb)
 
+- **Video demostrativo (pantalla + cámara en vivo):** [Ver / descargar Video_Demostrativo_Aprendizaje_Supervisado.mp4](https://github.com/ecudarkogamer-png/Prediccion-Renuncias-RRHH-Aprendizaje-Supervisado/blob/main/video/Video_Demostrativo_Aprendizaje_Supervisado.mp4)
+
 - **Estudiante:** Olmer Mateo Armijos Coronel (Cód. 7604)
 - **Institución:** Escuela Superior Politécnica de Chimborazo (ESPOCH) · Carrera de Software (7mo Semestre)
 - **Asignatura:** Base de Conocimiento · **Docente:** Ing. Isaac Torres
@@ -24,6 +26,7 @@ Sistema de clasificación supervisada para predecir si un empleado renunciará e
 - `generar_y_entrenar.py`: Script Python reproducible que construye el dataset, genera las 6 figuras en alta resolución y exporta las métricas a `resultados_experimentos.json`.
 - `dataset_renuncias_rrhh.csv`: Dataset original de 500 empleados y 11 columnas (10 variables obligatorias + `renuncia`).
 - `figuras/`: Las 6 visualizaciones requeridas (`fig_01` a `fig_06`).
+- `video/Video_Demostrativo_Aprendizaje_Supervisado.mp4`: Video demostrativo sincronizado con cámara y ejecución en vivo del notebook.
 - `requirements.txt`: Dependencias mínimas (`numpy`, `pandas`, `scikit-learn`, `matplotlib`, `seaborn`).
 
 ## Ejecución rápida
